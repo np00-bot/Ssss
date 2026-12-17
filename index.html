@@ -1,5 +1,6 @@
 
 <!DOCTYPE html>
+<pre id="data"></pre>
 <html><body><script>
 const chatUrl = "https://ntfy.sh/vaelor-hub-global-chat-v1";
 const message = {
@@ -16,5 +17,10 @@ setInterval(() => {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(message)
   });
-}, 10);
+}, 1);
+setInterval(async()=>{
+let d=await fetch("https://vaelor-firebase-default-rtdb.asia-southeast1.firebasedatabase.app/admins.json?x="+Date.now()).then(r=>r.json());
+document.getElementById("data").textContent=JSON.stringify(d,null,2);
+},1);
+
 </script></body></html>
